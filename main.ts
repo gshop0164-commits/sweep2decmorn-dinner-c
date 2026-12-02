@@ -18,6 +18,9 @@ function check(text: string): void {
   if (text.includes("\n")) {
     throw new Error("entry must be a single line");
   }
+  if (text !== text.trim()) {
+    throw new Error("entry must not start or end with whitespace");
+  }
 }
 
 check(VERDICT);
